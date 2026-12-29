@@ -1,89 +1,58 @@
 # StrataMeter
 
-**Status: candidate — product readiness is deferred.**
+**Status: candidate concept — product implementation and release readiness are deferred.**
 
-StrataMeter is a proposed strategy-execution and PMO workspace connecting strategic priorities, initiatives, accountable owners, milestones, dependencies, risks, decisions, and outcomes to help leadership understand delivery progress and unblock execution.
+StrataMeter is a proposed strategy-execution and PMO workspace connecting strategic priorities, initiatives, accountable owners, milestones, dependencies, risks, decisions, and outcomes so leadership can understand delivery progress and investigate execution blockers.
 
 This repository is a prepared engineering foundation only. It does not currently manage portfolios, track initiatives, assess risks, forecast delivery, or measure organizational execution. No customer strategy, enterprise workflow, authoritative portfolio data, or validated outcome baseline is connected.
 
-## Product readiness boundary
+## Proposed scope
+
+Subject to owner and customer evidence, the concept may help organizations maintain traceable links between:
+
+- Strategic priorities and intended outcomes.
+- Initiatives, workstreams, milestones, and dependencies.
+- Accountable owners and explicit decision rights.
+- Risks, assumptions, issues, and mitigation decisions.
+- Delivery evidence, status changes, and outcome measures.
+
+These are candidate information relationships, not implemented product features. The initial strategy-to-execution model and first user workflow remain undecided.
+
+## Governance and human authority
+
+Any future system must preserve human decision authority for prioritization, resource allocation, performance assessment, and escalation. Automated personnel decisions, opaque performance scoring, or unsupported recommendations are not assumed or authorized.
+
+Strategic plans, personnel assignments, risks, financials, and organizational documents require explicit data rights and governance. Access must be tenant-aware and role-based, with retention/deletion, export, audit, and change-history controls.
+
+## Readiness gates
 
 Product implementation remains deferred until the project has:
-- A named accountable owner and direct evidence for distinct executive, PMO, initiative-owner, and delivery-team workflows.
-- A defined strategy-to-execution model, initiative hierarchy, ownership/accountability, milestone/dependency semantics, and outcome measures.
-- Clear separation from generic project management, workforce management, analytics, and existing portfolio capabilities.
-- Data rights and governance for strategic plans, personnel assignments, risks, financials, and organizational documents.
-- Privacy, tenant isolation, role-based access, retention/deletion, audit, export, and change-history controls for sensitive organizational data.
-- Explicit human decision authority for prioritization, resource allocation, performance assessment, and escalation; no unsupported automated personnel decisions.
-- Source-linked evidence, provenance, temporal history, versioning, and reproducible metrics.
-- Representative permissioned fixtures, acceptance tests, failure cases, security review, and customer validation.
-- Evidence of non-overlap with document, knowledge, workflow, event, competency, and AI-evaluation capabilities, plus an approved distribution/support/naming strategy.
 
-**Naming status:** StrataMeter is a provisional planning identity, not trademark-cleared.
+1. A named accountable owner and direct evidence for distinct executive, PMO, initiative-owner, and delivery-team workflows.
+2. A defined strategy-to-execution model, initiative hierarchy, ownership/accountability, milestone/dependency semantics, and outcome measures.
+3. Clear separation from generic project management, workforce management, analytics, and existing portfolio capabilities.
+4. Data rights and governance for strategic plans, personnel assignments, risks, financials, and organizational documents.
+5. Privacy, tenant isolation, role-based access, retention/deletion, audit, export, and change-history controls for sensitive organizational data.
+6. Explicit human decision authority for prioritization, resource allocation, performance assessment, and escalation; no unsupported automated personnel decisions.
+7. Source-linked evidence, provenance, temporal history, versioning, and reproducible metrics.
+8. Representative permissioned fixtures, acceptance tests, failure cases, security review, and customer validation.
+9. Evidence of non-overlap with document, knowledge, workflow, event, competency, and AI-evaluation capabilities, plus an approved distribution/support/naming strategy.
 
-Do not claim improved strategy execution, delivery predictability, or organizational performance without measured customer evidence. No portfolio optimization or automated personnel decision is implemented or verified.
+See [product readiness](docs/PRODUCT-READINESS.md) and [project positioning](docs/project-positioning.md) for the current decision and evidence requirements.
 
----
+## Explicit non-claims
 
-[GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
+StrataMeter does not currently claim:
 
-**A GitHub-native foundation for repository standards and agent work recovery—without surrendering repository ownership to an external control plane.**
+- Improved strategy execution or measurable organizational performance.
+- More predictable delivery or accurate delivery forecasts.
+- Portfolio optimization or validated resource-allocation recommendations.
+- Automated personnel decisions or objective employee-performance scores.
+- A connected enterprise portfolio, production workflow, or validated outcome baseline.
 
-A conventional repository template solves the first day of a project. Bootstrap addresses two harder lifecycle problems: safely evolving shared engineering standards, and giving AI agents durable, recoverable work state without introducing an external state service or transferring repository ownership.
+## Repository lifecycle and Bootstrap operations
 
-This repository is both the maintained implementation and the canonical GitHub template source. It supports three deliberate workflows:
-
-- **Initialize** new repositories from a reusable engineering baseline.
-- **Adopt** existing repositories through read-only assessment and a reviewable pull request, without recreating the project.
-- **Update** shared, explicitly managed files from an immutable Bootstrap revision through a deterministic plan and destination pull request.
-
-The design is ownership-aware: shared files can evolve, while project-owned files, owner-managed settings, and independently managed components remain outside the updater's write authority.
-
-## Why this exists
-
-Templates are useful scaffolding, but copying files does not provide a safe update lifecycle. A broad synchronization script can overwrite project-specific decisions; a mandatory central service can make otherwise independent repositories operationally dependent on it. Bootstrap takes a different approach: versioned shared capabilities, explicit file ownership, conflict detection, reviewed changes, and destination-owned acceptance.
-
-## Engineering principles
-
-- **Independent repositories:** a destination remains buildable and maintainable without a live dependency on Bootstrap or Gateway.
-- **Explicit ownership:** only paths marked `bootstrap-managed` are eligible for shared updates.
-- **Immutable inputs:** updates use a pinned 40-character source commit rather than a floating branch.
-- **Plan before mutation:** preview and apply are separate; stale state, digest mismatches, and conflicts stop the operation.
-- **Pull-request governance:** changes are proposed on a branch, checked by the destination's own CI, and merged by its maintainers.
-- **Verified outcomes:** the updater reads back the resulting PR head and checks the expected file content and modes.
-- **Repository-native agent recovery:** one machine-owned Issue stores a compact recovery index; one destination-owned workflow is the only writer; agents read the state and resume exact work rather than publishing competing snapshots.
-
-## Repository-native Agent coordination and recovery
-
-Agents can crash, lose context, or run concurrently. Bootstrap does not solve that by adding an Agent Manager, State Server, database, or external queue. The destination repository owns its own recovery state:
-
-![Pending Work lifecycle for AI agents](website/public/repository-bootstrap-800-light.gif)
-
-*The diagram shows how agents discover, claim, resume, and hand off repository-owned work through the Pending Work index.*
-
-- **One state record:** a dedicated open GitHub Issue (`chore: bootstrap pending-work state`, labeled `bootstrap:state`) stores a compact, schema-validated index of relevant Issue/branch/PR relationships.
-- **One canonical writer:** the destination-owned `pending-actions.yml` workflow creates, rebuilds, repairs, and verifies that Issue. Agents are readers; they must not edit its title, label, or body.
-- **Event-driven refresh:** relevant Issue, PR, and issue-linked branch events trigger refreshes; a scheduled refresh repairs missed event paths. Each refresh rebuilds the snapshot from current GitHub state instead of applying event deltas.
-- **Serialized publication:** the writer uses a repository-scoped GitHub Actions concurrency group that serializes refresh publication without cancelling the active run.
-- **Deterministic claims:** agents converge on `<type>/issue-N`, where type is derived from the Issue title. Only a genuinely unrecoverable task uses `<same-type>/issue-N-recovery-K`. GitHub's atomic create-ref operation is the claim boundary; an existing ref is read back and reused, never overwritten or replaced with an alternate name.
-- **Fail-closed recovery:** ambiguous or unknown Issue/branch/PR relationships are not guessed. Partial collection coverage never proves absence; stale and orphaned work is surfaced for inspection, not automatically deleted.
-
-This makes recovery independent of an individual agent's memory. A replacement agent can read the repository-owned index and continue from the recorded refs, while the repository retains the only write authority for the shared snapshot. The index is eventually consistent—not a transactional event ledger—and the design does not promise zero duplicate risk during the refresh gap. See [Pending Work Recovery and Auto-merge Lifecycle](docs/architecture/pending-work-recovery.md) for triggers, schema, permissions, consistency limits, and recovery rules.
-
-## Product scope
-
-See [project positioning and repository metadata](docs/project-positioning.md) for the product problem, intended audience, evidence-based category positioning, and recommended GitHub About metadata.
-
-The product is a **repository template with safe maintenance and repository-native agent recovery**, not a repository fleet manager or autonomous agent runtime.
-
-- Each destination repository remains independent and does not need this repository or the Gateway at runtime.
-- Shared updates are limited to explicitly `bootstrap-managed` paths.
-- Project-owned and owner-managed files/settings are preserved.
-- Shared changes are pinned, reviewed in a destination pull request, and validated by that destination's own CI.
-- Agent recovery requires no external database, hosted state server, fleet dashboard, or external queue. GitHub Issues and Actions provide the repository-local state and serialized writer path.
-- A configured Gateway may optionally handle privileged cross-repository operations; it is not the writer or storage layer for the Pending Work snapshot.
-
-See [the accepted template maintenance architecture](docs/architecture/template-maintenance.md), [existing-repository adoption architecture](docs/architecture/bootstrap-adoption-architecture.md), [adoption program #149](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/149), and [template maintenance issue #19](https://github.com/mojtaba-arvin/github-repository-bootstrap/issues/19).
+The product description above is repository-owned. The following sections preserve the shared repository-template operating contract; they describe repository engineering and lifecycle procedures, not product functionality.
 
 ## Create a new repository
 
@@ -92,7 +61,7 @@ See [the accepted template maintenance architecture](docs/architecture/template-
 3. Create the repository. GitHub copies default-branch files into a new repository with fresh, unrelated Git history.
 4. Have the configured central Gateway initialize the destination. The agent submits a Gateway request; Gateway verifies the human requester's effective `admin` permission and dispatches the destination-owned **Initialize template repository** workflow at the exact current default-branch SHA. No local clone, local `gh auth`, or manual Actions dispatch is required. Set `preview_only=true` for a read-only preview.
 5. Review and merge the initialization PR. It updates destination identity/provenance, enrolls the Gateway-verified administrator as the initial Task-v1 actor, and clears copied source verification evidence. It does not push directly to the default branch.
-6. After the initialization PR's exact-head `PR gate` succeeds, have a repository administrator run the Bootstrap administration reconciler with that exact PR-head SHA. It installs and reads back the active all-branches naming Ruleset, protected semantic-version tag Ruleset, and main governance Ruleset. A template copy or initialization PR alone never configures GitHub administration.
+6. After the initialization PR's exact-head `PR gate` succeeds, have a repository administrator run the Bootstrap administration reconciler with that exact PR-head SHA. It installs and reads back the active all-branches naming Ruleset, protected semantic-version tag Ruleset, and main governance Ruleset. It also verifies/enables GitHub Actions pull-request creation through the configured Gateway GH-003 operation, preserving the existing default workflow-token permission. The target App needs repository `Administration:read` to inspect and `Administration:write` to enable it; failure is reported as incomplete, with the exact manual setting path. A template copy or initialization PR alone never configures GitHub administration.
 7. Replace project-specific README sections and review `AGENTS.md`, issue/PR templates, workflows, and engineering policy. Keep only checks that match the new project's real build/test conventions.
 8. Ensure GitHub Actions is enabled and the configured Gateway App installation includes the destination. If the App is configured for selected repositories, include the new destination. GitHub template creation does not copy Actions settings or App installations.
 9. Verify the destination's own CI, rulesets, branch protection, token permissions, and task-v1 behavior before describing it as operational.

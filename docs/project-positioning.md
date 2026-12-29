@@ -1,131 +1,114 @@
-# Project Positioning and Repository Metadata
+# StrataMeter — Project Positioning and Repository Metadata
 
-This document records the evidence-based product description and public discovery metadata for GitHub Repository Bootstrap. It is intended to keep the README, GitHub repository About section, talks, and release descriptions consistent.
+This document records the proposed product position and public discovery metadata for StrataMeter. Keep it aligned with the [README](../README.md) and [product-readiness decision](PRODUCT-READINESS.md).
 
 ## One-sentence description
 
-GitHub Repository Bootstrap is a GitHub-native foundation for creating and adopting repositories, safely evolving shared engineering standards, and coordinating recoverable agent work through repository-owned state and a single canonical workflow writer.
+StrataMeter is a proposed strategy-execution and PMO workspace connecting strategic priorities, initiatives, accountable owners, milestones, dependencies, risks, decisions, and outcomes.
 
-## The problem
+**Maturity:** candidate concept; product implementation and release are deferred. The repository is an engineering foundation, not a functioning portfolio or execution-management service.
 
-A repository template is effective at project creation, but it does not by itself solve the ongoing maintenance of shared engineering practices.
+## The problem space
 
-Teams and individual maintainers commonly face three related problems:
+Organizations can lose traceability between strategic intent and delivery activity. Priorities may be expressed in one place, initiatives tracked in another, and risks, dependencies, decisions, ownership, and outcome evidence scattered across separate workflows.
 
-1. Repeating the same baseline setup across repositories creates maintenance drift.
-2. Blindly synchronizing template files can overwrite destination-specific work or governance.
-3. Moving all lifecycle decisions into a central service can create operational coupling and a new control-plane dependency.
-4. Agent work is fragile across crashes, lost context, and concurrent runs; external managers and state stores solve this by taking repository ownership away from the destination.
+A useful strategy-to-execution workspace would need to make those relationships inspectable over time without pretending that a status dashboard can prove business impact or replace accountable leadership decisions.
 
-Bootstrap addresses shared-baseline maintenance and agent-work recovery while preserving destination ownership and autonomy.
+The primary buyer, organization type, strategy model, and first validated workflow remain undecided.
 
-## What the project provides
+## Proposed capability
 
-### Initialize new repositories
+Subject to customer evidence and a defined operating model, StrataMeter may connect:
 
-A new repository can be created from the GitHub template and then initialized through a destination-owned workflow. Initialization is proposed as a pull request and requires destination-side review. GitHub template creation does not copy repository settings, secrets, permissions, or Actions configuration; those remain explicit destination setup and verification tasks.
+- Strategic priorities and intended outcomes.
+- Initiatives, workstreams, milestones, and dependencies.
+- Accountable owners and explicit decision rights.
+- Risks, assumptions, issues, and mitigation decisions.
+- Delivery evidence, status changes, and outcome measures.
 
-### Adopt existing repositories
+These are proposed information relationships, not shipped capabilities. The first initiative hierarchy, strategy model, and outcome framework must be validated rather than inferred.
 
-An existing project does not need to be recreated. Adoption observes a bounded set of relevant paths at an exact destination commit, produces a read-only plan, classifies ownership, and proposes compatible Bootstrap capabilities and a destination manifest through a reviewable pull request. Project-specific files are preserved; ambiguous collisions fail closed.
+## Governance, privacy, and human authority
 
-### Update shared capabilities
+Strategic plans, personnel assignments, risks, financials, and organizational documents may be sensitive. Any implementation needs documented data rights and governance, tenant isolation, role-based access, retention/deletion, export, audit, and change-history controls.
 
-Adopters can select an immutable Bootstrap source commit. The updater compares only explicitly `bootstrap-managed` paths, uses recorded content digests to detect local drift, and creates a destination pull request for eligible changes. It does not silently synchronize every repository, delete removed files, overwrite local edits, write directly to the default branch, or merge/enable Auto-merge as part of Apply. After exact PR read-back, the invoking agent may enable Auto-merge separately when all destination-required gates remain enforced.
-
-## Core engineering ideas
-
-- **Ownership-aware updates:** `bootstrap-managed`, `repository-owned`, `owner-managed`, and `externally-managed` paths have distinct authority boundaries.
-- **Immutable provenance:** source revisions and destination base commits are pinned so a plan has a reproducible input state.
-- **Digest-based drift detection:** existing content is compared with recorded and expected digests; unexpected local changes become conflicts.
-- **Preview/apply separation:** planning is read-only; apply is bound to the exact destination base, plan digest, and idempotency key.
-- **Concurrency and retry safety:** stale destination state is rejected; retries reuse only matching work rather than overwriting divergent branches.
-- **Pull-request governance:** destination CI and maintainers retain final acceptance and merge authority.
-- **Read-back verification:** the resulting PR head, changed paths, file modes, and content digests are checked before completion is claimed.
-- **Decoupled components:** Bootstrap owns its public baseline and update contract; Gateway can provide authorized orchestration; the destination owns its application, settings, credentials, and final decisions.
-- **Repository-native recovery:** one dedicated open Issue stores the compact Pending Work index; one destination-owned event workflow is its canonical writer; agents read and resume rather than publish state.
-- **Serialized writer and atomic claims:** GitHub Actions concurrency control serializes snapshot publication; deterministic Issue refs use GitHub's atomic create-ref operation to converge concurrent claims.
-- **Rebuild, do not replay:** each refresh reconstructs the snapshot from current GitHub Issues, PRs, and branches. Partial coverage is explicit and never interpreted as proof of absence.
-- **Fail-closed relationships:** ambiguous or unknown links between Issues, branches, and PRs require inspection; stale/orphaned work is not automatically deleted or overwritten.
+Prioritization, resource allocation, performance assessment, and escalation remain human decisions under explicit authority. Do not introduce opaque personnel scoring or automated employment decisions without separate, lawful, evidence-backed governance. The product must not imply that recorded status or activity is a complete measure of individual performance.
 
 ## Intended audience
 
-- Senior and Staff engineers maintaining multiple repositories.
-- Tech leads responsible for consistent engineering practices across projects.
-- Platform and developer-experience engineers building lightweight, GitHub-native paved roads.
-- Teams introducing repository-aware AI coding agents and reusable Agent Skills under explicit governance.
+Candidate users may include executives, strategy offices, PMO leaders, initiative owners, and delivery teams that need traceability between strategic priorities and execution evidence. These are exploratory user groups, not confirmed customers or validated buyers.
 
-The project is especially relevant when maintainers want reusable standards but cannot accept destructive template synchronization or mandatory centralized runtime infrastructure.
+The target organization size, governance model, strategy cadence, and first high-value workflow require direct validation.
 
-## Relationship to current engineering trends
+## What StrataMeter is not
 
-Bootstrap has meaningful overlap with several established areas, but should not be described as a complete product in each category:
+- Not a currently operating portfolio, PMO, or initiative-management service.
+- Not a replacement for existing project/workforce systems or accountable leadership.
+- Not an optimizer that autonomously allocates budgets or personnel.
+- Not an objective employee-performance scoring system.
+- Not a guarantee of strategy delivery, improved execution, or delivery predictability.
+- Not a confirmed integration or dependency for any mapped repository.
 
-| Area | Relationship | Accurate claim |
-|---|---|---|
-| Platform Engineering | Provides reusable repository capabilities and a lightweight paved-road foundation. | A GitHub-native building block for platform engineering, not a complete Internal Developer Platform. |
-| Golden Paths | Packages repeatable repository conventions, workflows, and engineering guidance. | Supports reusable, adaptable engineering paths without forcing every repository to be identical. |
-| Developer Experience | Reduces repeated setup and makes shared practices discoverable and maintainable. | Improves repository onboarding and baseline maintenance. |
-| GitOps / change governance | Uses versioned inputs, declarative ownership metadata, reviewable pull requests, and verification. | Applies Git-based change-control ideas to shared repository files; it is not a general infrastructure reconciler. |
-| Agentic / AI-assisted engineering | Publishes discoverable Agent Skills and repository guidance with explicit triggers and authority boundaries, plus a repository-local recovery index for in-progress work. | Makes repository workflows more agent-operable and recoverable; it is not an autonomous agent runtime or general-purpose multi-agent scheduler. |
+## Readiness gates
 
-Use these connections to explain the engineering context, not as unsupported claims of category leadership or market adoption.
+Implementation remains **DEFER** until all material prerequisites are evidenced:
 
-## What Bootstrap is not
+1. A named accountable owner and validated executive/PMO/initiative-owner workflows.
+2. A strategy-to-execution model, initiative hierarchy, ownership, milestone/dependency semantics, and outcome measures.
+3. Clear non-overlap boundaries against project management, workforce, analytics, and existing portfolio capabilities.
+4. Data rights and governance for strategy plans, personnel assignments, risks, financials, and organizational documents.
+5. Privacy, tenant isolation, role-based access, retention/deletion, audit, export, and change history.
+6. Human authority for prioritization, resource allocation, performance assessment, and escalation.
+7. Source-linked evidence, provenance, temporal history, versioning, and reproducible metrics.
+8. Permissioned fixtures, acceptance tests, failure cases, security review, and customer validation.
+9. Non-overlap analysis, approved distribution/support model, and naming clearance.
 
-- Not a repository fleet manager, inventory dashboard, or continuous drift-monitoring service.
-- Not an external control plane, hosted state server, external queue, or central database for Pending Work. The writer queue is GitHub Actions concurrency; the state record is a GitHub Issue in the destination repository.
-- Not a transactional event ledger or strongly consistent task database; the recovery index is eventually consistent and explicitly records incomplete coverage.
-- Not a general-purpose repository lifecycle manager.
-- Not a mechanism for forcing every adopter to the same version or automatically rolling out changes.
-- Not a replacement for destination CI, branch protection, code review, or maintainer judgment.
-- Not a complete Internal Developer Platform or autonomous AI-agent runtime.
+## Deferred decisions
+
+Do not infer the following from the repository name or engineering scaffold:
+
+- Primary buyer, target organization, strategy model, or first workflow.
+- Canonical initiative, workstream, milestone, dependency, risk, and outcome definitions.
+- Ownership, decision rights, escalation, and approval semantics.
+- Data sources, access boundaries, retention, and audit requirements.
+- Integration boundaries, distribution model, support commitments, and final brand.
 
 ## Recommended GitHub About metadata
 
 ### Description
 
-Use this concise description in the repository About field:
+Proposed description:
 
-> GitHub-native repository standards and agent work recovery: one repo-local state Issue, one canonical workflow writer, no external state plane.
+> Strategy execution and PMO workspace concept linking priorities, initiatives, owners, dependencies, risks, and outcomes.
+
+This describes the proposed scope only; it must not imply that portfolio or execution workflows are implemented.
 
 ### Website
 
-Do not set a separate Website URL until the project has a dedicated documentation site or maintained demo. The README and architecture documents already provide the canonical project entry points; linking the repository back to itself adds little value.
+Do not set a separate website until a dedicated, maintained StrataMeter documentation site or demo exists.
 
 ### Topics
 
-Recommended initial topics, ordered by relevance:
+Suggested focused topics:
 
-- `github-template`
-- `repository-template`
-- `platform-engineering`
-- `developer-experience`
-- `repository-governance`
-- `engineering-standards`
-- `github-actions`
-- `automation`
-- `agent-skills`
-- `ai-agents`
-- `agent-coordination`
-- `agent-recovery`
+- `strategy-execution`
+- `portfolio-management`
+- `pmo`
+- `strategic-planning`
+- `initiative-management`
+- `risk-management`
+- `delivery-governance`
 
-Keep the topic set focused. Revisit it when the public feature set changes; do not add unrelated popular topics merely to chase search traffic.
+Revisit topics when verified public capabilities change. Avoid tags implying automated resource allocation or measured execution improvement.
 
 ## Public messaging
 
-### Short
+**Short:** A proposed workspace for connecting strategy with execution evidence.
 
-Repository-native engineering standards and recoverable agent work—without an external control plane.
+**Medium:** StrataMeter explores traceable links between strategic priorities, initiatives, accountable owners, milestones, dependencies, risks, decisions, and outcomes while preserving human decision authority.
 
-### Medium
-
-Create and adopt repositories, evolve shared engineering standards safely, and recover agent work from repository-owned state with one canonical writer, serialized refreshes, atomic claims, and fail-closed relationship checks.
-
-### Technical differentiator
-
-Unlike a file-copy template or external agent manager, Bootstrap preserves destination ownership. Its Pending Work index lives in one GitHub Issue, is rebuilt by one destination-owned workflow, and is read—not written—by agents. Serialized refreshes and atomic Git ref claims coordinate concurrent work; ambiguous or incomplete evidence fails closed. The snapshot is eventually consistent, not a transactional event log. The complete writer, refresh, claim, and recovery contract is documented in [Pending Work Recovery and Auto-merge Lifecycle](architecture/pending-work-recovery.md). Separately, versioned template updates use explicit ownership, immutable provenance, drift detection, preview/apply binding, and reviewed pull requests.
+**Technical differentiator to validate:** A consistent temporal record of strategy-to-delivery relationships may help leadership investigate execution status and dependencies. This remains a hypothesis until validated workflows, permissioned data, and customer outcome evidence exist.
 
 ## Evidence required for stronger claims
 
-Before claiming broad adoption, measurable productivity gains, production-grade compatibility across all agent hosts, or complete end-to-end Gateway operation, publish corresponding evidence. Tests establish deterministic behavior for covered cases; live adopter evidence requires authorized destination runs, reviewed pull requests, exact-head verification, and destination read-back.
+Do not claim execution uplift, delivery predictability, portfolio optimization, organizational performance improvement, customer adoption, or production readiness without corresponding evidence. Customer-validated workflows, source-linked data, reproducible measures, security review, and clear human accountability are prerequisites.
