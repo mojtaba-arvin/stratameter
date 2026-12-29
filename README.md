@@ -1,4 +1,29 @@
-# GitHub Repository Bootstrap
+# StrataMeter
+
+**Status: candidate — product readiness is deferred.**
+
+StrataMeter is a proposed strategy-execution and PMO workspace connecting strategic priorities, initiatives, accountable owners, milestones, dependencies, risks, decisions, and outcomes to help leadership understand delivery progress and unblock execution.
+
+This repository is a prepared engineering foundation only. It does not currently manage portfolios, track initiatives, assess risks, forecast delivery, or measure organizational execution. No customer strategy, enterprise workflow, authoritative portfolio data, or validated outcome baseline is connected.
+
+## Product readiness boundary
+
+Product implementation remains deferred until the project has:
+- A named accountable owner and direct evidence for distinct executive, PMO, initiative-owner, and delivery-team workflows.
+- A defined strategy-to-execution model, initiative hierarchy, ownership/accountability, milestone/dependency semantics, and outcome measures.
+- Clear separation from generic project management, workforce management, analytics, and existing portfolio capabilities.
+- Data rights and governance for strategic plans, personnel assignments, risks, financials, and organizational documents.
+- Privacy, tenant isolation, role-based access, retention/deletion, audit, export, and change-history controls for sensitive organizational data.
+- Explicit human decision authority for prioritization, resource allocation, performance assessment, and escalation; no unsupported automated personnel decisions.
+- Source-linked evidence, provenance, temporal history, versioning, and reproducible metrics.
+- Representative permissioned fixtures, acceptance tests, failure cases, security review, and customer validation.
+- Evidence of non-overlap with document, knowledge, workflow, event, competency, and AI-evaluation capabilities, plus an approved distribution/support/naming strategy.
+
+**Naming status:** StrataMeter is a provisional planning identity, not trademark-cleared.
+
+Do not claim improved strategy execution, delivery predictability, or organizational performance without measured customer evidence. No portfolio optimization or automated personnel decision is implemented or verified.
+
+---
 
 [GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
 
